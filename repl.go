@@ -1,6 +1,10 @@
 package main
 
+import (
+	"strings"
+)
+
 func cleanInput(text string) []string {
-	x := make([]string, 0)
-	return x
+	s := strings.ToLower(text)
+	return strings.Fields(s)
 }
