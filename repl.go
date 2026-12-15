@@ -10,7 +10,10 @@ import (
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
+}
+
+type config struct {
 }
 
 func cleanInput(text string) []string {
@@ -18,7 +21,7 @@ func cleanInput(text string) []string {
 	return strings.Fields(s)
 }
 
-func startRepl() {
+func startRepl(cfg *config) {
 	reader := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("Pokedex > ")
@@ -40,11 +43,16 @@ func startRepl() {
 				description: "Displays a help message",
 				callback:    commandHelp,
 			},
+			"map": {
+				name:        "map",
+				description: "Displays areas of the game",
+				callback:    commandMap,
+			},
 		}
 
 		commandName := words[0]
 		if h, ok := x[commandName]; ok {
-			err := h.callback()
+			err := h.callback(cfg)
 			if err != nil {
 				fmt.Println(err)
 			}
