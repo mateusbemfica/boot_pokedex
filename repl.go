@@ -14,6 +14,8 @@ type cliCommand struct {
 }
 
 type config struct {
+	nextLocationsURL     string
+	previousLocationsURL string
 }
 
 func cleanInput(text string) []string {
@@ -47,6 +49,11 @@ func startRepl(cfg *config) {
 				name:        "map",
 				description: "Displays areas of the game",
 				callback:    commandMap,
+			},
+			"mapb": {
+				name:        "mapb",
+				description: "Returns to previous maps page",
+				callback:    commandMapb,
 			},
 		}
 

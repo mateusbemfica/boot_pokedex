@@ -10,5 +10,6 @@ func commandHelp(cfg *config) error {
 	fmt.Println("help: Displays a help message")
 	fmt.Println("exit: Exit the Pokedex")
 	fmt.Println("map: Displays areas of the game")
+	fmt.Println("mapb: Returns to previus maps page")
 	return nil
 }
